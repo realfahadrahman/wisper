@@ -74,7 +74,7 @@ Mac transcription requires on-device recognition and Wisper does not upload reco
 
 ## Project handoff
 
-See [docs/HANDOFF.md](docs/HANDOFF.md) for the current implementation, setup, known limitations, and next-work checklist.
+See [docs/HANDOFF.md](docs/HANDOFF.md) for the current implementation, setup, known limitations, and next-work checklist. [docs/RESEARCH.md](docs/RESEARCH.md) summarizes public Wispr Flow behavior and implementation patterns from open-source alternatives.
 
 ## License
 

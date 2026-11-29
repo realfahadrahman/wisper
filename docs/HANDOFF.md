@@ -11,7 +11,7 @@ Build a free, local-first dictation tool for Fahad's everyday speech input, espe
 - Public GitHub repository: <https://github.com/realfahadrahman/wisper>
 - Local checkout used in this environment: `/Users/fahadrahman/git/whisper` (folder name differs from the GitHub repository name).
 - Default branch: `main`; remote `origin` points to the public repository above.
-- Last known published baseline: commit `773554f` (`Brand app as Wisper and document installation`).
+- Current source baseline before the research note: commit `563785c` (`Fix audio tap actor isolation crash`).
 - The Mac app was packaged and launched from `/Users/fahadrahman/Applications/Wisper.app` on 2026-11-29. This is a record of the previous session, not a check that it remains installed or running.
 - No Wispr Flow vocabulary export has been provided yet. When available, inspect its format and import it locally; do not commit personal vocabulary to this public repository.
 
@@ -21,7 +21,7 @@ Build a free, local-first dictation tool for Fahad's everyday speech input, espe
 
 - Swift 6 menu bar app with a visible control window and Dock icon, minimum macOS 14, package executable/product `Wisper`.
 - Dictation uses Apple's Speech and AVFoundation APIs with an `en-US` recognizer. It requires on-device recognition and declines to record if that mode is unavailable.
-- Global Fn press/release detection; Option-Control-Space fallback; menu controls to start/stop.
+- Global Fn press/release detection; Option-Control-Space fallback; menu/window controls to start/stop. The current monitor observes Fn modifier changes; it has not yet adopted the more defensive keycode/state handling used by mature alternatives.
 - Natural, Email, Casual, and Clean modes with basic local cleanup and vocabulary corrections. These are deterministic formatting rules, not generative rewriting.
 - Optional automatic paste into the focused app; mode, vocabulary, and paste preference are stored in macOS `UserDefaults`.
 - Vocabulary JSON import/export is in Settings.
@@ -70,13 +70,14 @@ In another Terminal window run `tailscale serve 8765`, then open its HTTPS URL i
 
 ## Known limitations and next work
 
-1. First priority: verify the rebuilt Mac app interactively with the user. Confirm the window appears, the menu opens, speech and microphone prompts, Fn key transitions in the target apps, dictation finalization, and automatic paste. The app now has a visible window and Dock icon as a fallback if the menu-bar item is hidden. Two actor-isolation crashes (permission response and audio tap) have been fixed; end-to-end behavior still needs a user check.
+1. First priority: verify the installed build with one short dictation in a plain text field. The two supplied crash reports (03:38:41 and 03:39:02) were before commit `563785c`, which fixes the audio tap actor-isolation crash. Confirm whether a fresh crash occurs, whether the transcript is accurate, and which app receives the paste. The user reported unexpected or possibly misdirected output; this is not yet diagnosed.
 2. Improve resilience around permission denial/revocation and unavailable microphone/input devices. The app currently keeps a single partial transcript and treats recognition completion/error simply.
 3. Expand language selection and check on-device availability per locale rather than hardcoding `en-US`.
 4. Improve formatter behavior and configurable vocabulary rules; current modes only perform basic predictable cleanup.
 5. Decide whether to host the phone PWA on a public HTTPS host or retain Tailscale-only private access. If hosted publicly, document the hosting and service-worker update path.
 6. Add a straightforward downloadable Mac release only after signing/notarization and release automation are set up.
-7. Revisit naming residue: source directory and Swift library target intentionally remain `Whispers` / `WhispersCore`; the app, bundle, repository and user-facing UI are `Wisper`.
+7. Read [RESEARCH.md](RESEARCH.md) before making speech-engine or paste-delivery changes; it records product research and implementation patterns.
+8. Revisit naming residue: source directory and Swift library target intentionally remain `Whispers` / `WhispersCore`; the app, bundle, repository and user-facing UI are `Wisper`.
 
 ## Working conventions
 
