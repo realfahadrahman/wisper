@@ -166,7 +166,7 @@ final class DictationController: ObservableObject {
         let input = audioEngine.inputNode
         let format = input.outputFormat(forBus: 0)
         input.removeTap(onBus: 0)
-        input.installTap(onBus: 0, bufferSize: 1_024, format: format) { buffer, _ in request.append(buffer) }
+        Self.installAudioTap(on: input, request: request, format: format)
         do {
             audioEngine.prepare()
             try audioEngine.start()
@@ -185,6 +185,16 @@ final class DictationController: ObservableObject {
         } catch {
             status = "Could not start microphone: \(error.localizedDescription)"
             input.removeTap(onBus: 0)
+        }
+    }
+
+    nonisolated private static func installAudioTap(
+        on input: AVAudioInputNode,
+        request: SFSpeechAudioBufferRecognitionRequest,
+        format: AVAudioFormat
+    ) {
+        input.installTap(onBus: 0, bufferSize: 1_024, format: format) { buffer, _ in
+            request.append(buffer)
         }
     }
 
