@@ -10,7 +10,7 @@ struct MenuBarView: View {
             HStack {
                 Image(systemName: controller.isRecording ? "waveform.circle.fill" : "waveform")
                     .foregroundStyle(controller.isRecording ? .red : .accentColor)
-                Text("Whispers").font(.headline)
+                Text("Wisper").font(.headline)
                 Spacer()
                 Button("Settings…") { NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil) }
                     .buttonStyle(.link)
@@ -28,7 +28,7 @@ struct MenuBarView: View {
                 .frame(maxWidth: .infinity)
             Divider()
             Text("Hold Fn to dictate into the focused app.").font(.caption2).foregroundStyle(.secondary)
-            Button("Quit Whispers") { NSApp.terminate(nil) }.buttonStyle(.plain).font(.caption)
+            Button("Quit Wisper") { NSApp.terminate(nil) }.buttonStyle(.plain).font(.caption)
         }
         .padding(16)
         .frame(width: 320)
@@ -49,7 +49,7 @@ struct SettingsView: View {
                 Toggle("Insert finished dictation in the focused app", isOn: $controller.autoPaste)
                 Text("Hold Fn while speaking, then release to format and paste. Recognition runs on-device when macOS supports it.")
                     .font(.caption).foregroundStyle(.secondary)
-                Text("If Fn or automatic paste does not work, grant Whispers Input Monitoring and Accessibility access in System Settings → Privacy & Security.")
+                Text("If Fn or automatic paste does not work, grant Wisper Input Monitoring and Accessibility access in System Settings → Privacy & Security.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("Writing mode") {

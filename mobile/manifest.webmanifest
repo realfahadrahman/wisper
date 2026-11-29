@@ -1,6 +1,6 @@
 {
-  "name": "Whispers — Voice to words",
-  "short_name": "Whispers",
+  "name": "Wisper — Voice to words",
+  "short_name": "Wisper",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#11151d",

@@ -1,49 +1,56 @@
-# Whispers
+# Wisper
 
-Whispers is a personal, local-first voice-to-text tool. It gives you a press-and-hold dictation flow on Mac, plus a small companion you can add to your iPhone home screen. It has no account, subscription, cloud transcription API, or usage meter.
+Wisper is a local-first voice dictation app for Mac, with a phone companion. There is no subscription, account, per-minute charge, or usage cap. Mac speech recognition uses Apple's on-device Speech framework when the selected language is supported.
 
-## What works in this first version
+## Mac: install and start dictating
 
-- **Mac:** a menu bar app with Fn press-and-hold recording, an Option-Control-Space fallback, on-device Apple Speech recognition, automatic paste into the focused app, and Natural, Email, Casual, and Clean Up modes.
-- **Phone:** an installable web app for dictating into the editor with the iPhone keyboard microphone, applying the same writing modes, copying/sharing the result, and keeping a personal vocabulary list on-device. If the browser supports Web Speech, it also offers an in-page dictation button.
-- **Personal vocabulary:** add a correction such as “whisper flow” → “Wispr Flow”. Corrections stay local and can be imported/exported as JSON for moving between devices.
-- **Offline use:** the phone app caches its interface after the first visit. Dictation on iPhone uses Apple's keyboard dictation; all formatting and vocabulary replacement then happen in the page.
-
-The formatter is deliberately local and predictable. It removes a few common fillers, fixes spacing and sentence punctuation, applies your corrections, and uses a small mode-specific rewrite. It does not call an AI service, so it will not invent missing meaning or match a cloud editor's full rewriting quality.
-
-## Mac setup
-
-Requires macOS 14 or later and the full macOS SDK from Xcode (or a matching Swift toolchain). From this folder:
+Requires macOS 14 or later. From this repository folder, run:
 
 ```sh
 ./scripts/package-mac.sh
-open dist/Whispers.app
+mkdir -p "$HOME/Applications"
+ditto dist/Wisper.app "$HOME/Applications/Wisper.app"
+open "$HOME/Applications/Wisper.app"
 ```
 
-Allow Microphone and Speech Recognition when macOS asks. For the global Fn shortcut and automatic paste, open **System Settings → Privacy & Security** and allow Whispers under **Input Monitoring** and **Accessibility**. If Fn is intercepted by macOS or another app, use **Option-Control-Space** while Whispers is running. You can also open the menu bar item and start/finish dictation manually.
+On first launch, allow **Microphone** and **Speech Recognition**. For hold-Fn recording and automatic paste, add Wisper under **System Settings → Privacy & Security → Input Monitoring** and **Accessibility**. These two permissions let Wisper watch the Fn key and paste finished text into the focused app.
 
-Apple's on-device speech recognition is available only for supported language/device combinations and after the OS has downloaded the required recognition resources. Whispers refuses to send audio to a server when on-device recognition is unavailable. The app bundle from the script is ad-hoc signed for local use; distribution to other Macs would need Developer ID signing and notarization.
+Click the waveform icon in the menu bar to choose a writing mode. Then focus any text field, hold **Fn**, speak, and release **Fn** to format and paste. If Fn is intercepted by macOS, use **Option-Control-Space**; you can also start and finish from the menu.
 
-## iPhone setup
+The four modes are:
 
-The `mobile/` folder is a static PWA. It needs to be served from HTTPS to install on iPhone. The simplest private route is to serve it from your Mac and make it available only to your Tailscale devices:
+- **Natural** for AI prompts and notes
+- **Email** for a simple greeting/body/sign-off layout
+- **Casual** for relaxed messages
+- **Clean Up** for punctuation and spacing while retaining your phrasing
 
-1. In one Terminal window, run `python3 -m http.server 8765 --directory mobile` from this repository.
-2. In another, run `tailscale serve 8765` and follow the URL/status it prints. Tailscale Serve provides a private HTTPS address to devices on your tailnet; keep the phone signed in to the same tailnet.
-3. Open that HTTPS address in iPhone Safari and choose **Share → Add to Home Screen**.
-4. Tap the writing area and dictate with the microphone on the iPhone keyboard. Choose a mode, then tap **Format my words** and Copy or Share the result.
+Wisper does not call an AI service. Cleanup is deliberately small and predictable; it removes a few fillers, fixes punctuation, and applies your personal vocabulary corrections. It does not rewrite like a large language model.
 
-The phone companion currently works as a personal dictation editor; it cannot type directly into other iPhone apps as a custom keyboard. A native iOS app or keyboard extension would need a separate signed Xcode project and additional iOS permissions. The PWA keeps your vocabulary in that browser's local storage. Use **Export vocabulary** on one device and **Import JSON** on another to copy it.
+### Cost and privacy
 
-If you use a different private HTTPS host, serve the contents of `mobile/` as static files. No server-side code is needed.
+There is no recurring cost or usage limit. Transcription is on-device when macOS supports the language and has the speech resources available. If on-device recognition is unavailable, Wisper refuses to send your audio to a server. On-device recognition availability depends on macOS, language, and downloaded system resources.
 
-## Personal vocabulary data
+## iPhone companion
 
-Export produces JSON shaped like this:
+The `mobile/` folder is a free static web app. It formats text on your phone and keeps vocabulary in that browser's local storage. On iPhone, tap the text area and use the microphone on the iOS keyboard, choose a writing mode, then tap **Format my words** and Copy or Share.
+
+To add it to the Home Screen, serve `mobile/` over HTTPS. For a private link restricted to your Tailscale network, run:
+
+```sh
+python3 -m http.server --bind 127.0.0.1 8765 --directory mobile
+```
+
+In another Terminal window, run `tailscale serve 8765`, open the HTTPS URL it prints in iPhone Safari, then choose **Share → Add to Home Screen**. Keep the phone and Mac connected to the same Tailscale network. After the first visit, the interface works offline.
+
+The phone companion is a dictation editor, not an iOS keyboard extension. It cannot insert text directly into other iPhone apps. Use **Export vocabulary** on one device and **Import JSON** on another to copy corrections between the Mac and phone.
+
+## Personal vocabulary
+
+Add corrections for names, products, and technical terms (for example, “whisper flow” → “Wispr Flow”). The Mac app stores its list locally; the phone stores its list in the browser. JSON import accepts `heard`/`preferred`, `from`/`to`, and `source`/`target` pairs.
 
 ```json
 {
-  "format": "whispers-vocabulary",
+  "format": "wisper-vocabulary",
   "version": 1,
   "corrections": [
     { "heard": "whisper flow", "preferred": "Wispr Flow" }
@@ -51,18 +58,19 @@ Export produces JSON shaped like this:
 }
 ```
 
-Import also accepts `vocabulary`, `from`/`to`, and `source`/`target` field names. If Wispr Flow offers you an export, keep a copy of the original file and import it here; Whispers does not access the other app's private data or account.
+## Development
 
-## Project layout
+Requires macOS 14 or later and Swift 6. Build and package the local Mac app with:
 
-- `Sources/Whispers/` — macOS menu bar app and dictation flow
-- `Sources/WhispersCore/` — formatter and vocabulary model
-- `mobile/` — offline-capable phone companion
-- `scripts/package-mac.sh` — builds a local `.app` bundle
+```sh
+./scripts/package-mac.sh
+```
+
+The script creates `dist/Wisper.app`, ad-hoc signed for local use. Sharing the app outside your Mac would require Developer ID signing and notarization.
 
 ## Privacy
 
-Mac speech recognition is configured for on-device processing. The PWA stores settings and vocabulary in browser local storage and uses the browser's native dictation input. No analytics, server, or external AI endpoint is included. Do not use the Mac app on a device where microphone access or accessibility permissions are not appropriate.
+Mac transcription is configured for on-device recognition. The phone app sends no dictated text or vocabulary to a server; it stores data locally in the browser. There is no analytics, AI endpoint, or account service.
 
 ## License
 

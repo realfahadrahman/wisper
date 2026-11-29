@@ -1,11 +1,11 @@
 import SwiftUI
 
 @main
-struct WhispersApp: App {
+struct WisperApp: App {
     @StateObject private var dictation = DictationController()
 
     var body: some Scene {
-        MenuBarExtra("Whispers", systemImage: dictation.isRecording ? "waveform.circle.fill" : "waveform") {
+        MenuBarExtra("Wisper", systemImage: dictation.isRecording ? "waveform.circle.fill" : "waveform") {
             MenuBarView(controller: dictation)
         }
         .menuBarExtraStyle(.window)

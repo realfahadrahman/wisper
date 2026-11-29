@@ -2,15 +2,15 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleDisplayName</key><string>Whispers</string>
-	<key>CFBundleIdentifier</key><string>com.realfahadrahman.whispers</string>
-	<key>CFBundleExecutable</key><string>Whispers</string>
-	<key>CFBundleName</key><string>Whispers</string>
+	<key>CFBundleDisplayName</key><string>Wisper</string>
+	<key>CFBundleIdentifier</key><string>com.realfahadrahman.wisper</string>
+	<key>CFBundleExecutable</key><string>Wisper</string>
+	<key>CFBundleName</key><string>Wisper</string>
 	<key>CFBundlePackageType</key><string>APPL</string>
 	<key>CFBundleShortVersionString</key><string>0.1.0</string>
 	<key>CFBundleVersion</key><string>1</string>
 	<key>LSUIElement</key><true/>
-	<key>NSMicrophoneUsageDescription</key><string>Whispers records your voice while you hold Fn so it can transcribe your dictation.</string>
-	<key>NSSpeechRecognitionUsageDescription</key><string>Whispers transcribes dictation on this Mac.</string>
+	<key>NSMicrophoneUsageDescription</key><string>Wisper records your voice while you hold Fn so it can transcribe your dictation.</string>
+	<key>NSSpeechRecognitionUsageDescription</key><string>Wisper transcribes dictation on this Mac.</string>
 </dict>
 </plist>
