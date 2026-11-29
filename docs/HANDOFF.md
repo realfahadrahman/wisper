@@ -19,7 +19,7 @@ Build a free, local-first dictation tool for Fahad's everyday speech input, espe
 
 ### macOS app
 
-- Swift 6 menu bar app, minimum macOS 14, package executable/product `Wisper`.
+- Swift 6 menu bar app with a visible control window and Dock icon, minimum macOS 14, package executable/product `Wisper`.
 - Dictation uses Apple's Speech and AVFoundation APIs with an `en-US` recognizer. It requires on-device recognition and declines to record if that mode is unavailable.
 - Global Fn press/release detection; Option-Control-Space fallback; menu controls to start/stop.
 - Natural, Email, Casual, and Clean modes with basic local cleanup and vocabulary corrections. These are deterministic formatting rules, not generative rewriting.
@@ -69,7 +69,7 @@ In another Terminal window run `tailscale serve 8765`, then open its HTTPS URL i
 
 ## Known limitations and next work
 
-1. First priority: verify the rebuilt Mac app interactively with the user. Confirm the menu opens, speech and microphone prompts, Fn key transitions in the target apps, dictation finalization, and automatic paste. The previous build crashed when the Speech permission callback arrived; that actor-isolation bug is fixed, but end-to-end behavior still needs a user check.
+1. First priority: verify the rebuilt Mac app interactively with the user. Confirm the window appears, the menu opens, speech and microphone prompts, Fn key transitions in the target apps, dictation finalization, and automatic paste. The app now has a visible window and Dock icon as a fallback if the menu-bar item is hidden. The previous build crashed when the Speech permission callback arrived; that actor-isolation bug is fixed, but end-to-end behavior still needs a user check.
 2. Improve resilience around permission denial/revocation and unavailable microphone/input devices. The app currently keeps a single partial transcript and treats recognition completion/error simply.
 3. Expand language selection and check on-device availability per locale rather than hardcoding `en-US`.
 4. Improve formatter behavior and configurable vocabulary rules; current modes only perform basic predictable cleanup.

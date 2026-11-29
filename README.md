@@ -15,7 +15,7 @@ open "$HOME/Applications/Wisper.app"
 
 On first launch, allow **Microphone** and **Speech Recognition**. For hold-Fn recording and automatic paste, add Wisper under **System Settings → Privacy & Security → Input Monitoring** and **Accessibility**. These two permissions let Wisper watch the Fn key and paste finished text into the focused app.
 
-Click the waveform icon in the menu bar to choose a writing mode. Then focus any text field, hold **Fn**, speak, and release **Fn** to format and paste. If Fn is intercepted by macOS, use **Option-Control-Space**; you can also start and finish from the menu.
+Wisper opens a small control window and also adds a waveform icon to the menu bar. Choose a writing mode in either place. Then focus any text field, hold **Fn**, speak, and release **Fn** to format and paste. If Fn is intercepted by macOS, use **Option-Control-Space**; you can also start and finish from the controls.
 
 The four modes are:
 
