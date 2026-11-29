@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11151d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Whispers</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div><p class="eyebrow">YOUR VOICE, YOUR DEVICE</p><h1>Whispers</h1></div>
+      <button class="icon-button" id="settingsToggle" aria-label="Open settings" title="Vocabulary & settings">⚙</button>
+    </header>
+
+    <section class="intro">
+      <p>Speak naturally. Get clean text.</p>
+      <div class="privacy"><span></span> Your words stay on this device</div>
+    </section>
+
+    <section class="composer">
+      <label for="draft">Your dictation</label>
+      <textarea id="draft" rows="7" placeholder="Tap here and use your phone keyboard’s microphone to dictate…" spellcheck="true"></textarea>
+      <div class="composer-tools">
+        <button id="voiceButton" class="voice" hidden><span>●</span> <span id="voiceLabel">Dictate here</span></button>
+        <span id="count">0 words</span>
+      </div>
+      <div id="voiceHint" class="hint">On iPhone, tap the text area, then tap the microphone on the keyboard.</div>
+    </section>
+
+    <section class="modes">
+      <div class="section-heading"><div><p class="eyebrow">SHAPE YOUR WORDS</p><h2>Writing mode</h2></div></div>
+      <div class="mode-grid" role="group" aria-label="Writing mode">
+        <button data-mode="natural" class="mode active"><strong>Natural</strong><small>AI prompts & notes</small></button>
+        <button data-mode="email" class="mode"><strong>Email</strong><small>Polished & ready</small></button>
+        <button data-mode="casual" class="mode"><strong>Casual</strong><small>Texts & chat</small></button>
+        <button data-mode="clean" class="mode"><strong>Clean up</strong><small>Keep my wording</small></button>
+      </div>
+      <button id="formatButton" class="primary">Format my words <span>↗</span></button>
+      <div class="result-wrap" id="resultWrap" hidden>
+        <label for="result">Ready to use</label>
+        <textarea id="result" rows="5" readonly></textarea>
+        <div class="result-actions"><button id="copyButton" class="secondary">Copy text</button><button id="shareButton" class="secondary">Share…</button></div>
+        <p id="feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="settings" id="settings" hidden>
+      <div class="section-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Your vocabulary</h2></div><button id="closeSettings" class="icon-button" aria-label="Close settings">×</button></div>
+      <p class="hint">Add names and phrases Whisper should correct after dictation. Your list stays in this browser.</p>
+      <div class="vocab-form"><input id="heard" placeholder="Heard as" autocomplete="off"><span>→</span><input id="preferred" placeholder="Write as" autocomplete="off"><button id="addWord" class="secondary">Add</button></div>
+      <ul id="vocabList"></ul>
+      <div class="data-actions"><button id="exportButton" class="secondary">Export vocabulary</button><label class="secondary import">Import JSON<input id="importFile" type="file" accept="application/json,.json" hidden></label></div>
+    </section>
+
+    <footer><span>Whispers runs without an account or usage limit.</span><span>Made for the words you say.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

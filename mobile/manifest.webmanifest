@@ -1,0 +1,10 @@
+{
+  "name": "Whispers — Voice to words",
+  "short_name": "Whispers",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#11151d",
+  "theme_color": "#11151d",
+  "description": "Format and personalize dictation on your phone.",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
