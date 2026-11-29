@@ -36,23 +36,37 @@ final class DictationController: ObservableObject {
     func requestAccess() {
         guard !accessRequestInFlight else { return }
         accessRequestInFlight = true
-        SFSpeechRecognizer.requestAuthorization { [weak self] speechStatus in
-            AVAudioApplication.requestRecordPermission { microphoneGranted in
-                Task { @MainActor in
-                    guard let self else { return }
-                    self.accessRequestInFlight = false
-                    self.permissionsGranted = speechStatus == .authorized && microphoneGranted
-                    if self.permissionsGranted {
-                        self.status = "Ready — hold Fn to dictate"
-                        if self.recordingRequested {
-                            self.recordingRequested = false
-                            self.beginRecording()
-                        }
-                    } else {
-                        self.recordingRequested = false
-                        self.status = "Allow Speech Recognition and Microphone in System Settings"
-                    }
+        Task { [weak self] in
+            let speechStatus = await Self.requestSpeechAuthorization()
+            let microphoneGranted = await Self.requestMicrophonePermission()
+            guard let self else { return }
+            self.accessRequestInFlight = false
+            self.permissionsGranted = speechStatus == .authorized && microphoneGranted
+            if self.permissionsGranted {
+                self.status = "Ready — hold Fn to dictate"
+                if self.recordingRequested {
+                    self.recordingRequested = false
+                    self.beginRecording()
                 }
+            } else {
+                self.recordingRequested = false
+                self.status = "Allow Speech Recognition and Microphone in System Settings"
+            }
+        }
+    }
+
+    nonisolated private static func requestSpeechAuthorization() async -> SFSpeechRecognizerAuthorizationStatus {
+        await withCheckedContinuation { continuation in
+            SFSpeechRecognizer.requestAuthorization { status in
+                continuation.resume(returning: status)
+            }
+        }
+    }
+
+    nonisolated private static func requestMicrophonePermission() async -> Bool {
+        await withCheckedContinuation { continuation in
+            AVAudioApplication.requestRecordPermission { granted in
+                continuation.resume(returning: granted)
             }
         }
     }

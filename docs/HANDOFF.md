@@ -26,6 +26,7 @@ Build a free, local-first dictation tool for Fahad's everyday speech input, espe
 - Optional automatic paste into the focused app; mode, vocabulary, and paste preference are stored in macOS `UserDefaults`.
 - Vocabulary JSON import/export is in Settings.
 - Packaging script creates an ad-hoc signed `dist/Wisper.app`; this is for local use, not a notarized public download.
+- Speech and microphone permission callbacks are bridged through async continuations to return safely to the main actor. A previous build crashed when macOS delivered the Speech authorization response on a background queue.
 
 ### Phone companion
 
@@ -68,7 +69,7 @@ In another Terminal window run `tailscale serve 8765`, then open its HTTPS URL i
 
 ## Known limitations and next work
 
-1. First priority: verify the installed Mac app interactively with the user. Confirm speech and microphone prompts, Fn key transitions in the target apps, dictation finalization, and automatic paste. The previous session installed and launched the app but did not exercise its UI or authorize privacy settings, so end-to-end behavior is not yet verified.
+1. First priority: verify the rebuilt Mac app interactively with the user. Confirm the menu opens, speech and microphone prompts, Fn key transitions in the target apps, dictation finalization, and automatic paste. The previous build crashed when the Speech permission callback arrived; that actor-isolation bug is fixed, but end-to-end behavior still needs a user check.
 2. Improve resilience around permission denial/revocation and unavailable microphone/input devices. The app currently keeps a single partial transcript and treats recognition completion/error simply.
 3. Expand language selection and check on-device availability per locale rather than hardcoding `en-US`.
 4. Improve formatter behavior and configurable vocabulary rules; current modes only perform basic predictable cleanup.
