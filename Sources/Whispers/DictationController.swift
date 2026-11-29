@@ -69,7 +69,7 @@ final class DictationController: ObservableObject {
 
     func vocabularyJSON() -> String {
         let payload: [String: Any] = [
-            "format": "whispers-vocabulary",
+            "format": "wisper-vocabulary",
             "version": 1,
             "corrections": corrections.map { ["heard": $0.heard, "preferred": $0.preferred] }
         ]

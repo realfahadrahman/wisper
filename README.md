@@ -1,6 +1,6 @@
 # Wisper
 
-Wisper is a local-first voice dictation app for Mac, with a phone companion. There is no subscription, account, per-minute charge, or usage cap. Mac speech recognition uses Apple's on-device Speech framework when the selected language is supported.
+Wisper is a local-first voice dictation app for Mac, with a phone companion. There is no subscription, account, per-minute charge, or usage cap. Mac speech recognition currently requests English (US) using Apple's on-device Speech framework when the system supports it.
 
 ## Mac: install and start dictating
 
@@ -32,7 +32,7 @@ There is no recurring cost or usage limit. Transcription is on-device when macOS
 
 ## iPhone companion
 
-The `mobile/` folder is a free static web app. It formats text on your phone and keeps vocabulary in that browser's local storage. On iPhone, tap the text area and use the microphone on the iOS keyboard, choose a writing mode, then tap **Format my words** and Copy or Share.
+The `mobile/` folder is a free static web app. It formats text on your phone and keeps vocabulary in that browser's local storage. On iPhone, tap the text area and use the microphone on the iOS keyboard, choose a writing mode, then tap **Format my words** and Copy or Share. Dictation is provided by iOS or the browser; its audio handling follows Apple's/browser's own privacy behavior and is outside Wisper's control.
 
 To add it to the Home Screen, serve `mobile/` over HTTPS. For a private link restricted to your Tailscale network, run:
 
@@ -42,11 +42,11 @@ python3 -m http.server --bind 127.0.0.1 8765 --directory mobile
 
 In another Terminal window, run `tailscale serve 8765`, open the HTTPS URL it prints in iPhone Safari, then choose **Share → Add to Home Screen**. Keep the phone and Mac connected to the same Tailscale network. After the first visit, the interface works offline.
 
-The phone companion is a dictation editor, not an iOS keyboard extension. It cannot insert text directly into other iPhone apps. Use **Export vocabulary** on one device and **Import JSON** on another to copy corrections between the Mac and phone.
+The phone companion is a dictation editor, not an iOS keyboard extension. It cannot insert text directly into other iPhone apps. Use **Export vocabulary** on one device and **Import JSON** on another to copy corrections between the Mac and phone. The export/import format supports `heard`/`preferred`, `from`/`to`, and `source`/`target` pairs.
 
 ## Personal vocabulary
 
-Add corrections for names, products, and technical terms (for example, “whisper flow” → “Wispr Flow”). The Mac app stores its list locally; the phone stores its list in the browser. JSON import accepts `heard`/`preferred`, `from`/`to`, and `source`/`target` pairs.
+Add corrections for names, products, and technical terms (for example, “wisper flow” → “Wisper Flow”). The Mac app stores its list locally; the phone stores its list in the browser. Vocabulary does not sync automatically between devices.
 
 ```json
 {
@@ -70,7 +70,11 @@ The script creates `dist/Wisper.app`, ad-hoc signed for local use. Sharing the a
 
 ## Privacy
 
-Mac transcription is configured for on-device recognition. The phone app sends no dictated text or vocabulary to a server; it stores data locally in the browser. There is no analytics, AI endpoint, or account service.
+Mac transcription requires on-device recognition and Wisper does not upload recorded audio. The phone app stores its vocabulary locally and has no Wisper account or backend. Dictation on the phone comes from iOS or the browser speech service; review that platform's settings and privacy policy for how it processes audio. There is no Wisper analytics or AI endpoint.
+
+## Project handoff
+
+See [docs/HANDOFF.md](docs/HANDOFF.md) for the current implementation, setup, known limitations, and next-work checklist.
 
 ## License
 
